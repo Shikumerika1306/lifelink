@@ -63,7 +63,9 @@ if (isDirectRun) {
   const PORT = process.env.PORT || 5000;
   connectDB()
     .then(async () => {
-      await seedDatabaseIfEmpty();
+      if (process.env.NODE_ENV !== 'production') {
+        await seedDatabaseIfEmpty();
+      }
       const app = createApp();
       app.listen(PORT, () => {
         console.log(`Server running on http://localhost:${PORT}`);
